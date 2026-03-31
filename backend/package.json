@@ -1,0 +1,33 @@
+{
+  "name": "gimnasio-app-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon -r dotenv/config src/server.js",
+    "start": "node -r dotenv/config src/server.js",
+
+    "migrate": "node -r dotenv/config src/migrations/run.js up",
+    "migrate:down": "node -r dotenv/config src/migrations/run.js down",
+    "migrate:status": "node -r dotenv/config src/migrations/run.js status",
+
+    "seed:admin": "node -r dotenv/config src/seeds/createAdmin.js",
+    "ensure:admin": "node -r dotenv/config src/scripts/ensureAdmin.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.9.7",
+    "node-cron": "^3.0.3",
+    "node-fetch": "^3.3.2",
+    "sequelize": "^6.37.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0",
+    "umzug": "^3.2.1"
+  }
+}

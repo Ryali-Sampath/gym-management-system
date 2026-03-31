@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { authRequired } from '../middlewares/authMiddleware.js';
+import { requireRole } from '../middlewares/roleMiddleware.js';
+import { listar, crear, actualizar, eliminar } from '../controllers/membresiaController.js';
+const r=Router();
+r.get('/', authRequired, listar);
+r.post('/', authRequired, requireRole('ADMIN'), crear);
+r.put('/:id', authRequired, requireRole('ADMIN'), actualizar);
+r.delete('/:id', authRequired, requireRole('ADMIN'), eliminar);
+export default r;
